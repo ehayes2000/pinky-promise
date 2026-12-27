@@ -5,15 +5,6 @@ edition = "2024"
 description = "Run your tests locally and commit the evidence, so CI only has to check the promise"
 default-run = "pinky"
 
-[[bin]]
-name = "pinky"
-path = "src/main.rs"
-
-# GNU coreutils ships an unrelated `pinky`, so CI should call this name.
-[[bin]]
-name = "pinky-promise"
-path = "src/bin/pinky-promise.rs"
-
 [dependencies]
 clap = { version = "4.6.10", features = ["derive"] }
 jiff = "1.1.1"
