@@ -1,0 +1,17 @@
+[package]
+name = "pinky-promise-cli"
+description = "The pinky-promise library as an installable command"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "pnky"
+path = "src/pnky.rs"
+
+[dependencies]
+pinky-promise = { path = "../lib" }
+
+[dev-dependencies]
+libc = "0.2.192"
+nix = { version = "0.32.0", features = ["term", "process"] }
+tempfile = "3.27.0"

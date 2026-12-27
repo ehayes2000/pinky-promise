@@ -1,0 +1,71 @@
+13:11:25.637 pinky-promise: 1
+13:11:25.637 code: 64a73eac7f9624a0
+13:11:25.637 command: sh -c 'cargo fmt --all --check && cargo clippy --all-targets --locked -
+13:11:25.637 | - -D warnings && cargo test --locked'
+13:11:25.637 directory: ./
+13:11:25.637 exit: 0
+13:11:25.637 started: 2026-12-27 13:11:25 -05:00
+13:11:25.637 duration: 3.0s
+13:11:25.637 machine: Erics-MacBook-Pro.local Darwin 24.6.0 arm64
+13:11:25.637 output:
+13:11:25.782     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s
+13:11:25.843     Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+13:11:25.844      Running unittests src/lib.rs (target/debug/deps/pinky_promise-7a6a3339654a3
+13:11:25.844 | f10)
+13:11:25.848
+13:11:25.848 running 7 tests
+13:11:25.849 test promise::tests::commands_can_be_pasted_back ... ok
+13:11:25.850 test transcript::tests::secrets_are_redacted ... ok
+13:11:25.850 test transcript::tests::streams_do_not_mix_within_a_line ... ok
+13:11:25.850 test transcript::tests::long_lines_wrap_without_splitting_characters ... ok
+13:11:25.850 test transcript::tests::colours_and_progress_bars_become_plain_lines ... ok
+13:11:25.850 test transcript::tests::text_split_between_reads_is_joined ... ok
+13:11:26.037 test transcript::tests::big_logs_keep_both_ends ... ok
+13:11:26.037
+13:11:26.037 test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
+13:11:26.037 | shed in 0.19s
+13:11:26.037
+13:11:26.038      Running unittests src/pnky.rs (target/debug/deps/pnky-991c245f06977373)
+13:11:26.042
+13:11:26.042 running 0 tests
+13:11:26.042
+13:11:26.042 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
+13:11:26.042 | shed in 0.00s
+13:11:26.042
+13:11:26.042      Running tests/cli.rs (target/debug/deps/cli-7714bf6863068f8f)
+13:11:26.046
+13:11:26.046 running 23 tests
+13:11:26.464 test a_promise_made_in_a_terminal_is_plain_text ... ok
+13:11:26.497 test a_reader_that_stops_early_does_not_hang_or_promise ... ok
+13:11:26.553 test a_process_left_running_does_not_hold_up_the_exit ... ok
+13:11:26.617 test arguments_reach_the_command_untouched ... ok
+13:11:26.642 test checking_a_github_trial_merge_explains_the_fix ... ok
+13:11:26.657 test a_forgotten_file_fails_the_check_but_an_ignored_one_does_not ... ok
+13:11:26.718 test a_different_command_replaces_the_promise_only_if_it_passes ... ok
+13:11:26.750 test a_failure_only_removes_a_promise_for_the_same_code ... ok
+13:11:26.767 test files_changed_by_the_run_prevent_a_promise ... ok
+13:11:26.809 test a_committed_promise_passes_the_check ... ok
+13:11:26.831 test ctrl_c_reaches_the_command_and_keeps_the_promise ... ok
+13:11:26.868 test piped_streams_stay_separate_and_input_gets_through ... ok
+13:11:26.893 test trouble_is_not_reported_as_a_missing_promise ... ok
+13:11:26.987 test runs_in_the_current_directory_but_covers_the_whole_repo ... ok
+13:11:27.015 test in_a_terminal_the_command_sees_a_terminal ... ok
+13:11:27.059 test any_later_change_breaks_the_promise ... ok
+13:11:27.179 test rerunning_leaves_one_promise_and_a_clean_tree ... ok
+13:11:27.378 test killing_pnky_stops_the_command_and_keeps_the_promise ... ok
+13:11:27.540 test branches_merge_with_no_output ... ok
+13:11:27.572 test branches_merge_with_short_lines ... ok
+13:11:27.723 test branches_merge_with_long_lines ... ok
+13:11:28.094 test branches_merge_with_a_full_log_of_long_lines ... ok
+13:11:28.525 test branches_merge_with_a_full_log_of_short_lines ... ok
+13:11:28.525
+13:11:28.525 test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
+13:11:28.525 | ished in 2.48s
+13:11:28.525
+13:11:28.526    Doc-tests pinky_promise
+13:11:28.651
+13:11:28.651 running 0 tests
+13:11:28.651
+13:11:28.651 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
+13:11:28.651 | shed in 0.00s
+13:11:28.651

@@ -1,0 +1,16 @@
+[package]
+name = "pinky-promise"
+description = "Run your tests locally and commit the evidence, so CI only has to check the promise"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+jiff = "1.1.1"
+libc = "0.2.192"
+nix = { version = "0.32.0", features = ["term", "poll", "process", "signal", "feature", "fs"] }
+rootcause = "0.13.1"
+sha2 = "0.11.3"
+signal-hook = "0.4.6"
+tempfile = "3.27.0"
+vte = "0.15.0"
