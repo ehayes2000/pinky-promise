@@ -40,7 +40,7 @@ impl Repo {
             .stdin(Stdio::null())
             .env("GIT_CONFIG_GLOBAL", "/dev/null")
             .env("GIT_CONFIG_SYSTEM", "/dev/null")
-            .env_remove("GITHUB_REF");
+            .env_remove("GITHUB_EVENT_NAME");
         for role in ["AUTHOR", "COMMITTER"] {
             command.env(format!("GIT_{role}_NAME"), "t").env(format!("GIT_{role}_EMAIL"), "t@example.com");
         }
@@ -115,6 +115,19 @@ fn a_committed_promise_passes_the_check() {
     repo.git(&["commit", "-q", "--amend", "-m", "reworded"]);
     assert_eq!(repo.check(), Some(0));
     assert_eq!(repo.pinky(&["check", "HEAD~"]).status.code(), Some(1));
+}
+
+#[test]
+fn checking_a_github_trial_merge_explains_the_fix() {
+    let repo = Repo::new("true");
+    let head = repo.git(&["rev-parse", "HEAD"]);
+    for (sha, hinted) in [(head.trim(), true), ("0000", false)] {
+        let mut check = repo.command(env!("CARGO_BIN_EXE_pinky"));
+        check.arg("check").env("GITHUB_EVENT_NAME", "pull_request").env("GITHUB_SHA", sha);
+        let output = check.output().unwrap();
+        assert_eq!(output.status.code(), Some(1));
+        assert_eq!(stderr(&output).contains("github.event.pull_request.head.sha"), hinted, "{output:?}");
+    }
 }
 
 #[test]

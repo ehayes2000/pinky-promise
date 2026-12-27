@@ -36,12 +36,17 @@ impl Repo {
         &self.root
     }
 
-    pub fn commit_snapshot(&self, rev: &str) -> Result<Snapshot> {
+    /// The full id of the commit `rev` names.
+    pub fn resolve(&self, rev: &str) -> Result<String> {
         let commit = format!("{rev}^{{commit}}");
-        let commit = git(&self.root, ["rev-parse", "--verify", "--end-of-options", &commit])
+        let id = git(&self.root, ["rev-parse", "--verify", "--end-of-options", &commit])
             .context_with(|| format!("can't find commit {rev}"))?;
+        Ok(id.trim().to_owned())
+    }
+
+    pub fn commit_snapshot(&self, commit: &str) -> Result<Snapshot> {
         // "mode type id\tpath"
-        let listing = git(&self.root, ["ls-tree", "-r", "-z", "--full-tree", commit.trim()])?;
+        let listing = git(&self.root, ["ls-tree", "-r", "-z", "--full-tree", commit])?;
         Snapshot::parse(&listing, |meta| {
             let mut fields = meta.split(' ');
             Some((fields.next()?, fields.nth(1)?))

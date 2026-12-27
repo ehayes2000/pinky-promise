@@ -141,7 +141,8 @@ fn run(args: &[String]) -> Result<ExitCode> {
 
 fn check(rev: &str) -> Result<ExitCode> {
     let repo = Repo::discover()?;
-    let snapshot = repo.commit_snapshot(rev)?;
+    let commit = repo.resolve(rev)?;
+    let snapshot = repo.commit_snapshot(&commit)?;
     if !snapshot.contains(CONFIG) {
         bail!("{rev} has no {CONFIG}");
     }
@@ -155,9 +156,11 @@ fn check(rev: &str) -> Result<ExitCode> {
     for other in snapshot.promises() {
         eprintln!("pinky: {other} is for different code");
     }
-    if std::env::var("GITHUB_REF").is_ok_and(|r| r.starts_with("refs/pull/") && r.ends_with("/merge")) {
+    // On a pull request, GITHUB_SHA is GitHub's trial merge of the PR into its base.
+    let env = |name| std::env::var(name).unwrap_or_default();
+    if env("GITHUB_EVENT_NAME") == "pull_request" && env("GITHUB_SHA") == commit {
         eprintln!(
-            "pinky: this job may have checked out the PR's merge result. Set the checkout step's \
+            "pinky: this is the PR merged into its base, which nobody has tested. Set the checkout step's \
              ref to ${{{{ github.event.pull_request.head.sha }}}}"
         );
     }

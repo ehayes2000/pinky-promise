@@ -1,0 +1,84 @@
+12:04:00.239 pinky-promise: 1
+12:04:00.239 code: 62630fe0802427cb
+12:04:00.239 command: cargo fmt --check && cargo clippy --all-targets --locked -- -D warnings
+12:04:00.239 |  && cargo test --locked
+12:04:00.239 exit: 0
+12:04:00.239 started: 2026-12-27 12:04:00 -05:00
+12:04:00.239 duration: 4.7s
+12:04:00.239 machine: Erics-MacBook-Pro.local Darwin 24.6.0 arm64
+12:04:00.239 version: rustc --version: rustc 1.96.0 (ac68faa20 2026-05-25)
+12:04:00.239 version: git --version: git version 2.53.0
+12:04:00.239 output:
+12:04:00.390     Checking pinky-promise v0.1.0 (/Users/eric/Code/pinky-promise)
+12:04:00.780     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.46s
+12:04:00.869    Compiling pinky-promise v0.1.0 (/Users/eric/Code/pinky-promise)
+12:04:01.647     Finished `test` profile [unoptimized + debuginfo] target(s) in 0.84s
+12:04:01.649      Running unittests src/lib.rs (target/debug/deps/pinky_promise-aa8b6cc356de7
+12:04:01.649 | 277)
+12:04:01.779
+12:04:01.779 running 6 tests
+12:04:01.780 test transcript::tests::long_lines_wrap_without_splitting_characters ... ok
+12:04:01.780 test transcript::tests::streams_do_not_mix_within_a_line ... ok
+12:04:01.780 test transcript::tests::secrets_are_redacted ... ok
+12:04:01.780 test transcript::tests::text_split_between_reads_is_joined ... ok
+12:04:01.780 test transcript::tests::colours_and_progress_bars_become_plain_lines ... ok
+12:04:01.970 test transcript::tests::big_logs_keep_both_ends ... ok
+12:04:01.970
+12:04:01.970 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
+12:04:01.970 | shed in 0.19s
+12:04:01.970
+12:04:01.970      Running unittests src/main.rs (target/debug/deps/pinky-f43d9e920db35562)
+12:04:02.093
+12:04:02.093 running 0 tests
+12:04:02.093
+12:04:02.093 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
+12:04:02.093 | shed in 0.00s
+12:04:02.093
+12:04:02.093      Running unittests src/bin/pinky-promise.rs (target/debug/deps/pinky_promise
+12:04:02.093 | -a954bf192bd0a174)
+12:04:02.178
+12:04:02.178 running 0 tests
+12:04:02.178
+12:04:02.178 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
+12:04:02.178 | shed in 0.00s
+12:04:02.178
+12:04:02.179      Running tests/cli.rs (target/debug/deps/cli-b1b515092ab119d1)
+12:04:02.271
+12:04:02.271 running 22 tests
+12:04:02.643 test checking_a_github_trial_merge_explains_the_fix ... ok
+12:04:02.731 test a_reader_that_stops_early_does_not_hang_or_promise ... ok
+12:04:02.762 test extra_arguments_are_passed_on_and_never_promise ... ok
+12:04:02.786 test a_process_left_running_does_not_hold_up_the_exit ... ok
+12:04:02.803 test ctrl_c_reaches_the_command_and_keeps_the_promise ... ok
+12:04:02.804 test a_promise_made_in_a_terminal_is_plain_text ... ok
+12:04:02.883 test a_forgotten_file_fails_the_check_but_an_ignored_one_does_not ... ok
+12:04:02.950 test files_changed_by_the_run_prevent_a_promise ... ok
+12:04:02.974 test a_failure_only_removes_a_promise_for_the_same_code ... ok
+12:04:02.978 test a_committed_promise_passes_the_check ... ok
+12:04:03.016 test piped_streams_stay_separate_and_input_gets_through ... ok
+12:04:03.045 test trouble_is_not_reported_as_a_missing_promise ... ok
+12:04:03.060 /private/var/folders/yd/hlfcpph91_jdm8rvsy5txggh0000gn/T/.tmppMhxFV
+12:04:03.090 pinky: promise recorded in .pinky/d1d9d422279fa84a.txt, commit it with your chan
+12:04:03.090 | ges
+12:04:03.134 pinky: HEAD is promised by .pinky/d1d9d422279fa84a.txt
+12:04:03.141 test works_from_a_subdirectory ... ok
+12:04:03.151 test in_a_terminal_the_command_sees_a_terminal ... ok
+12:04:03.266 test any_later_change_breaks_the_promise ... ok
+12:04:03.347 test rerunning_leaves_one_promise_and_a_clean_tree ... ok
+12:04:03.516 test killing_pinky_stops_the_command_and_keeps_the_promise ... ok
+12:04:03.789 test branches_merge_with_no_output ... ok
+12:04:03.824 test branches_merge_with_short_lines ... ok
+12:04:03.979 test branches_merge_with_long_lines ... ok
+12:04:04.366 test branches_merge_with_a_full_log_of_long_lines ... ok
+12:04:04.863 test branches_merge_with_a_full_log_of_short_lines ... ok
+12:04:04.863
+12:04:04.863 test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
+12:04:04.863 | ished in 2.59s
+12:04:04.863
+12:04:04.864    Doc-tests pinky_promise
+12:04:04.910
+12:04:04.910 running 0 tests
+12:04:04.910
+12:04:04.910 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
+12:04:04.910 | shed in 0.00s
+12:04:04.910
