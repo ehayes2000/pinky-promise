@@ -1,0 +1,16 @@
+name: linux
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup update stable --no-self-update
+      - name: What the unrelated coreutils pinky does
+        run: command -v pinky && pinky check; echo "exit=$?"
+      - run: cargo test --locked
