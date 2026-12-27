@@ -1,0 +1,28 @@
+[package]
+name = "pinky-promise"
+version = "0.1.0"
+edition = "2024"
+description = "Run your tests locally and commit the evidence, so CI only has to check the promise"
+default-run = "pinky"
+
+[[bin]]
+name = "pinky"
+path = "src/main.rs"
+
+# GNU coreutils ships an unrelated `pinky`, so CI should call this name.
+[[bin]]
+name = "pinky-promise"
+path = "src/bin/pinky-promise.rs"
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+jiff = "1.1.1"
+libc = "0.2.192"
+nix = { version = "0.32.0", features = ["term", "poll", "process", "signal", "feature", "fs"] }
+rootcause = "0.13.1"
+serde = { version = "1.0.230", features = ["derive"] }
+sha2 = "0.11.3"
+signal-hook = "0.4.6"
+tempfile = "3.27.0"
+toml = "1.2.3"
+vte = "0.15.0"
